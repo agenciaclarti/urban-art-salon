@@ -368,13 +368,45 @@ body.no-scroll {
   padding-block: calc(var(--header-h) + var(--s-5)) var(--s-6);
   overflow: hidden;
 }
-/* SUBSTITUIR: para foto de fundo, descomente e aponte a imagem:
 .hero::before {
-  content: ""; position: absolute; inset: 0;
-  background: url("../assets/img/hero.jpg") center/cover no-repeat;
-  filter: grayscale(100%); opacity: .35;
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(58vw, 900px);
+  background: url("../assets/img/cabelo1.png") center 35% / cover no-repeat;
+  filter: grayscale(100%);
+  opacity: 0.72;
 }
-*/
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--preto) 0%,
+    rgba(10, 10, 10, 0.96) 32%,
+    rgba(10, 10, 10, 0.7) 60%,
+    rgba(10, 10, 10, 0.2) 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .hero::before {
+    inset: 0;
+    width: 100%;
+    background-position: center 24%;
+    opacity: 0.48;
+  }
+
+  .hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.58) 0%,
+      rgba(10, 10, 10, 0.86) 55%,
+      var(--preto) 100%
+    );
+  }
+}
 
 .hero__inner {
   width: min(1240px, 100% - 2 * var(--s-4));
